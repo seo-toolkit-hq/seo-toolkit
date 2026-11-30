@@ -1,0 +1,6 @@
+{
+  "name": "reports",
+  "version": "0.2.0",
+  "description": "Ask how your sites are doing: package and weekly article allowance, the articles and FAQ pages written for each domain, keywords, search rankings, and whether each site's connection is healthy. For reseller and admin accounts, site health and page reports from the latest SEO audit, with small WordPress fixes made only after your yes. Works for the domains your account can see.",
+  "author": { "name": "SEO Toolkit" }
+}

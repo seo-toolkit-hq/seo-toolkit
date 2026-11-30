@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "seo-toolkit": { "type": "http", "url": "https://seo-toolkit.imagehosting.space/mcp" }
+  }
+}

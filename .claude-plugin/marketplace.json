@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "seo-toolkit",
+  "owner": { "name": "SEO Toolkit" },
+  "metadata": {
+    "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, and site set-up checks.",
+    "version": "0.1.1"
+  },
+  "plugins": [
+    {
+      "name": "reports",
+      "source": "./plugins/reports",
+      "description": "How your sites are doing: package, articles, keywords, rankings and connection health. For reseller and admin accounts, site health from the latest SEO audit: the score and area scores, the problems to fix first, what changed since the last audit, and the problems on one page."
+    },
+    {
+      "name": "wordpress",
+      "source": "./plugins/wordpress",
+      "description": "Edit a WordPress site you manage: pages, posts, menus, media details, settings, and where allowed users, plugins and themes."
+    },
+    {
+      "name": "site-setup",
+      "source": "./plugins/site-setup",
+      "description": "Show your articles under your own site's address, and check that it works."
+    }
+  ]
+}

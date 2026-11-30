@@ -1,0 +1,6 @@
+{
+  "name": "site-setup",
+  "version": "0.1.0",
+  "description": "Show your articles under your own site's address, on a path such as /articles or on a subdomain: where to add the rule on your host (Vercel, Netlify, Cloudflare, AWS Amplify, Google Cloud, Railway, nginx, Apache or DNS), and a live check that explains each failure.",
+  "author": { "name": "SEO Toolkit" }
+}

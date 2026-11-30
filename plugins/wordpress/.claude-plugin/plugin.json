@@ -1,0 +1,6 @@
+{
+  "name": "wordpress",
+  "version": "0.1.1",
+  "description": "Edit a WordPress site you manage: pages, posts, menus, media details, comments, widgets and settings, and where the site allows it, users, plugins and themes. Every change is shown to you first and sent only after your yes.",
+  "author": { "name": "SEO Toolkit" }
+}
