@@ -1,0 +1,6 @@
+{
+  "name": "content",
+  "version": "0.1.0",
+  "description": "Let Claude work the article and keyword research jobs waiting on your sites: choose the topic, plan, outline and write each stage from the job's material, fix what the checks find, and stop where a stage waits for your review in the dashboard. Works for the sites your account can edit, one job per conversation.",
+  "author": { "name": "SEO Toolkit" }
+}

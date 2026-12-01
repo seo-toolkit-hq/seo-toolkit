@@ -3,8 +3,8 @@
   "name": "seo-toolkit",
   "owner": { "name": "SEO Toolkit" },
   "metadata": {
-    "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, and site set-up checks.",
-    "version": "0.1.1"
+    "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, site set-up checks, and the article and keyword research jobs waiting on your sites.",
+    "version": "0.2.0"
   },
   "plugins": [
     {
@@ -21,6 +21,11 @@
       "name": "site-setup",
       "source": "./plugins/site-setup",
       "description": "Show your articles under your own site's address, and check that it works."
+    },
+    {
+      "name": "content",
+      "source": "./plugins/content",
+      "description": "Let Claude work the article and keyword research jobs waiting on the sites you can edit: it claims one job, writes each stage from the job's material, fixes what the checks find, and stops where a stage waits for your review in the dashboard. One job per conversation."
     }
   ]
 }
