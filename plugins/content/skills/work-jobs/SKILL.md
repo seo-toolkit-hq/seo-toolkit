@@ -18,10 +18,10 @@ A job is an article or a keyword research run on one of the account's sites that
 
 | Job | Stages you write, as the dashboard names them (key) | Skill |
 |---|---|---|
-| Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`) | article |
+| Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`), then Repair (`repair`) when the fact check rejects a reworded paragraph | article |
 | Keyword research | Similar sites (`peers`), Topics to write about (`keywords`) | keywords |
 
-After your stages of an article, the system makes the images, gives the text its final check and publishes it. Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
+After the draft, the system makes the images and rewords the text; the job comes back to you at Repair only when the fact check rejected a paragraph. Then the system gives the text its final check and publishes it. Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
 
 ## The list
 

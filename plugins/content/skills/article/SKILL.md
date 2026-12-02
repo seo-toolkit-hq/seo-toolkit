@@ -1,11 +1,11 @@
 ---
 name: article
-description: Write the stages of an article job the account holds - the topic, the plan, the outline, the search listing and the draft - from the job's material and the site search and keyword tools, so each stage passes its checks at the first attempt. Use when a claimed article job's open stage is keyword, brief, outline, metadata or draft, or for "write the plan for job {id}", "fix the outline findings on job {id}", "why did the draft fail its checks". Claiming, sending and stopping are the work-jobs skill; choosing the topic is the keywords skill.
+description: Write the stages of an article job the account holds - the topic, the plan, the outline, the search listing, the draft, and the repair of paragraphs the fact check rejected - from the job's material and the site search and keyword tools, so each stage passes its checks at the first attempt. Use when a claimed article job's open stage is keyword, brief, outline, metadata, draft or repair, or for "repair the flagged paragraphs on job {id}", "write the plan for job {id}", "fix the outline findings on job {id}", "why did the draft fail its checks". Claiming, sending and stopping are the work-jobs skill; choosing the topic is the keywords skill.
 ---
 
 # Article
 
-An article job has eight stages. You write five; the system runs the last three: Images makes the pictures your outline plans, Final check smooths the wording and formats the page, and Publish puts it on the site. The packet's `stage.output_schema` is the contract and wins over this skill; this skill says how to pass the checks.
+An article job has ten stages. You write five, and Repair when the fact check rejects a reworded paragraph. The system runs the other four: Images makes the pictures your outline plans, Rewording smooths the draft's wording and fact-checks every change, Final check puts the final text together and formats the page, and Publish puts it on the site. The packet's `stage.output_schema` is the contract and wins over this skill; this skill says how to pass the checks.
 
 | Stage | Key | You write |
 |---|---|---|
@@ -14,6 +14,7 @@ An article job has eight stages. You write five; the system runs the last three:
 | Outline | `outline` | The title, the sections with their points and links, the images |
 | Search listing | `metadata` | The description, the page address, categories and tags |
 | Draft | `draft` | The text of each section |
+| Repair | `repair` | A corrected wording for each paragraph the fact check rejected |
 
 **Every stage** keeps to `context.site`:
 - Its facts are the only claims you may make about the business.
@@ -32,7 +33,7 @@ An article job has eight stages. You write five; the system runs the last three:
 
 ## Plan (`brief`)
 
-- `content_type`: one of `context.content_types`.
+- `content_type`: one of `context.content_types`. When the list holds one type, the topic has a page template: use it.
 - `sources`: the other sites' pages the article relies on, at most `context.external_links_max`. Find them with `keyword_serp`, then read each one before you write its keypoints, with `serp_page(domain, keyword, rank)` or your own web search. The checks fetch every source and refuse it when:
   - the page is down, blocked or empty;
   - the page belongs to a competitor, or does not inform the reader;
@@ -49,6 +50,7 @@ An article job has eight stages. You write five; the system runs the last three:
 - `points`: one sentence each, with `basis` set to a source address from the plan or a page of the site. The check reads only the plan's source summaries and keypoints and the site's facts, never a site page's text: a detail from a site page passes only when the facts state it too. Drop any point they do not fully state.
 - `links`: addresses from the plan's `sources` and `internal_links` only, each with the anchor you will write.
 - `title`: one line, containing every word of the keyword, and not a question.
+- When `context.template_lines` is set, the kind of article has a page template, described in `context.template`. Give each section the `template_line` it fills, copied exactly from that list, and fill every line once: the page then shows the template's blocks (an answer box, cards, steps, questions) instead of plain text.
 - `images`: exactly one per entry of `context.image_slots`, with `slot` copied from it. Give a `section_id` from the outline and a `prompt`, `alt` and `caption`. The system makes each picture from its prompt.
 - The check refuses an outline that repeats a past article's. Find a different angle, or release the job and tell the person why.
 
@@ -67,9 +69,27 @@ An article job has eight stages. You write five; the system runs the last three:
 - Put every required disclaimer from the site's rules where a reader will see it.
 - Leave `faq` and `summary` null.
 
+## Repair (`repair`)
+
+After the draft, the system makes the images and rewords the text. When the fact check rejects a reworded paragraph, the job waits again at Repair; when it rejects none, the stage closes itself and you never see it. `context.repair.paragraphs` lists each rejected paragraph: `id`, `section`, `draft` (your wording), `rewrite` (the reworded paragraph that was rejected), `fix`, `restore`, `issues`.
+
+For each paragraph, start from `rewrite`, not from `draft`:
+- Change only the sentences in `fix`, so each no longer has its `problem`.
+- Put every point in `restore` back, in one sentence each.
+- `issues` holds what the check found when it could name no sentence: fix that with the smallest change.
+- Copy every other sentence unchanged. Writing the whole paragraph again loses the smoother wording and fails more checks.
+- Keep every link of `draft`, in the same order, with the same anchor and address, and add none.
+- Keep the draft's numbers, the business's own terms and the keyword. Add no fact.
+- One plain paragraph of Markdown: no list, no heading, no line break, no HTML, no image.
+
+Send `{"paragraphs": [{"id": …, "text": …}]}` with every listed paragraph each time, also the ones that passed the last attempt. A finding's `field` names its paragraph (`paragraphs[12]`).
+
+- The third attempt with findings does not go to the person: the repairs that passed are kept, and each paragraph that still fails goes back to your draft wording.
+- If sending fails because the fact check could not run, nothing was stored and no attempt was used. Send the same repairs again a little later.
+
 ## After the draft
 
-The system makes the images, gives the text its final check, and publishes. On a job you work, the final check usually waits for the person's review, so nothing is published before they approve it, unless the provider set the site to approve it automatically. The person may reopen one of your stages with a note: the note comes first in the next packet, and the work-jobs skill picks the job up again.
+The system makes the images, rewords the text, gives it its final check, and publishes. On a job you work, the final check usually waits for the person's review, so nothing is published before they approve it, unless the provider set the site to approve it automatically. The person may reopen one of your stages with a note: the note comes first in the next packet, and the work-jobs skill picks the job up again.
 
 ## Never
 
