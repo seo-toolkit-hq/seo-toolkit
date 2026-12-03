@@ -32,4 +32,3 @@ Nothing is changed by a refused move.
 | `400` `invalid_slug` | The base is not one lowercase segment of letters, digits and hyphens. Offer one that is |
 | `409` `faq_base_taken` | Something else on the site already answers under that base, and the answer's `error` names it: another kind of content, a page that has pages under it, or a published post at that address. Leave it as it is, and offer another base from `free` or one the person names |
 | `409` `faq_base_unmanaged` | Another plugin on the site registers the FAQ pages. The person asks their provider |
-| `404` `rest_no_route` | The site's plugin is out of date. Update it under Plugins in the WordPress dashboard, or ask the provider |

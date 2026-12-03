@@ -67,7 +67,6 @@ The answer holds the new `version` and, under `changed`, each element's `previou
 
 | Status and code | Means, and next step |
 |---|---|
-| `404` `rest_no_route` | The site's plugin is out of date. Update it under Plugins in the WordPress dashboard, or ask the provider |
 | `404` `not_found` | No post has this id. List the documents again |
 | `409` `elementor_inactive` | Elementor is not active on the site. Use `pages`, `posts` or the site-wide CSS |
 | `409` `not_built_with_elementor` | Change the post through `posts` or `pages` |

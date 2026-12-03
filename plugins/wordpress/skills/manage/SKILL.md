@@ -95,7 +95,7 @@ A page the site already has exactly at the new base stays where it is, and the F
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
 - Changing the site address or the permalink structure: every published article would move, with nothing forwarding the old addresses. The person asks their provider. Only the FAQ address above can move.
-- Routes outside wp/v2 other than the `seo-toolkit/` ones above, such as a shop or form plugin's own routes.
+- Routes outside wp/v2 other than the `seo-toolkit/` ones above and `seo-toolkit/cache` (the `clear-cache` skill), such as a shop or form plugin's own routes.
 - Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
 ## When a tool refuses
@@ -113,8 +113,9 @@ The tools answer in plain words. Pass the message on and add the next step:
 | The site did not answer | A firewall, a challenge page or a slow host. Try again in a few minutes |
 | This site has had its 30 calls for this minute | Wait the seconds it gives. Batch reads with `per_page` and `_fields` |
 | confirm_route must repeat route exactly | Nothing was sent. Repeat the route exactly |
+| The site's SEO plugin is too old for that | Update SEO Toolkit for WordPress under Plugins in the WordPress dashboard, or ask the provider |
 
-A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, or `references/faq-address.md` for the FAQ address; a `404` there usually means the site's plugin needs updating.
+A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, or `references/faq-address.md` for the FAQ address.
 
 ## Never
 
