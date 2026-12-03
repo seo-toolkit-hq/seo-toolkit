@@ -1,6 +1,6 @@
 ---
 name: manage
-description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, site-wide CSS on any theme, and Elementor pages and templates, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "add this CSS to every page", "fix the spacing on the blog posts", "change the heading on the Elementor home page", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
+description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, site-wide CSS on any theme, Elementor pages and templates, and the address the FAQ pages sit under, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "add this CSS to every page", "fix the spacing on the blog posts", "change the heading on the Elementor home page", "move the FAQs to /faq/", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
 ---
 
 # WordPress management
@@ -70,6 +70,18 @@ A page built with Elementor keeps its layout in Elementor's own data: a write to
 
 Elements cannot be added, moved or removed here.
 
+## FAQ address
+
+The site's FAQ pages all sit under one address, such as `/faq/{question}/`. `seo-toolkit/faq-base` reads and moves it. A move changes the address of every FAQ page at once, so do it only when the person asks. Load `references/faq-address.md`, then:
+
+1. **Read it** with `wordpress_get(domain, connection_id, "seo-toolkit/faq-base")`. `slug` is the base now. Keep it: it is the undo. `free` lists the suggested bases nothing else on the site uses.
+2. **Choose the base** with the person: `faq` unless they name another, or a word in the site's language. One lowercase word, with hyphens if needed.
+3. **Show the change:** the site, the base now and the new one, and that every FAQ address moves while the old ones forward. Wait for a clear yes.
+4. **Send it:** `wordpress_write(domain, connection_id, "PUT", "seo-toolkit/faq-base", "seo-toolkit/faq-base", {"slug": "faq"})`.
+5. **Check** a FAQ page at its new address, and at its old one, which should forward. Add `?v=` and a new number to each so a cache does not answer.
+
+A page the site already has exactly at the new base stays where it is, and the FAQ pages sit under it.
+
 ## Delete and undo
 
 - A delete moves posts, pages, comments, reusable blocks and templates to the trash, and a widget to the inactive widgets. The person can restore them in the WordPress dashboard.
@@ -82,7 +94,7 @@ Elements cannot be added, moved or removed here.
 - Application passwords, for any user.
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
-- Changing the site address or the permalink structure: every published article would move. The person asks their provider.
+- Changing the site address or the permalink structure: every published article would move, with nothing forwarding the old addresses. The person asks their provider. Only the FAQ address above can move.
 - Routes outside wp/v2 other than the `seo-toolkit/` ones above, such as a shop or form plugin's own routes.
 - Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
@@ -102,7 +114,7 @@ The tools answer in plain words. Pass the message on and add the next step:
 | This site has had its 30 calls for this minute | Wait the seconds it gives. Batch reads with `per_page` and `_fields` |
 | confirm_route must repeat route exactly | Nothing was sent. Repeat the route exactly |
 
-A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`; a `404` there usually means the site's plugin needs updating.
+A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, or `references/faq-address.md` for the FAQ address; a `404` there usually means the site's plugin needs updating.
 
 ## Never
 

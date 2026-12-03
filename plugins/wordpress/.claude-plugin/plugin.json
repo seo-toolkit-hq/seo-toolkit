@@ -1,7 +1,7 @@
 {
   "name": "wordpress",
-  "version": "0.4.0",
-  "description": "Edit a WordPress site you manage: pages, posts, menus, media (with uploads), comments, widgets and settings, site-wide CSS on any theme, Elementor pages and templates, and where the site allows it, users, plugins and themes; and fix its Site health findings, each change listed in the report until the next audit confirms it. Every change is shown to you first and sent only after your yes.",
+  "version": "0.5.0",
+  "description": "Edit a WordPress site you manage: pages, posts, menus, media (with uploads), comments, widgets and settings, site-wide CSS on any theme, Elementor pages and templates, the address the FAQ pages sit under, and where the site allows it, users, plugins and themes; and fix its Site health findings, each change listed in the report until the next audit confirms it. Every change is shown to you first and sent only after your yes.",
   "author": {
     "name": "SEO Toolkit"
   }
