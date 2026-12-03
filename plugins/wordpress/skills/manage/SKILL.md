@@ -1,11 +1,11 @@
 ---
 name: manage
-description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
+description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, site-wide CSS on any theme, and Elementor pages and templates, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "add this CSS to every page", "fix the spacing on the blog posts", "change the heading on the Elementor home page", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
 ---
 
 # WordPress management
 
-The tools act on the live site through its stored connection. A read changes nothing. A write changes the live site at once, for every visitor.
+The tools act on the live site through its stored connection: WordPress's own routes under wp/v2, and a few routes of the site's SEO Toolkit plugin that start with `seo-toolkit/`. A read changes nothing. A write changes the live site at once, for every visitor.
 
 ## Find the site and its connection
 
@@ -47,6 +47,29 @@ An upload is a write, so the steps above apply: show the person the file's addre
 - A large video can take longer than these tools wait. If no answer comes back, list the newest `media` before trying again, so the file is not uploaded twice.
 - An uploaded file cannot be deleted from here (media has no trash), so check the address before sending.
 
+## Site-wide CSS
+
+For a CSS rule that must reach every page, on any theme, use `seo-toolkit/site-css`. Global styles only reach the page on a block theme, so on a classic theme such as Hello Elementor they are accepted and never show.
+
+1. **Read the block** with `wordpress_get(domain, connection_id, "seo-toolkit/site-css")`. Keep it: it is the undo.
+2. **Show the change:** the rule you will add or change, and where it goes. Wait for a clear yes.
+3. **Send the whole block back** with every rule already there and the change: `wordpress_write(domain, connection_id, "PUT", "seo-toolkit/site-css", "seo-toolkit/site-css", {"css": "..."})`.
+4. **Check** a post, the blog page and an archive, with `?v=` and a new number added to each address so a cache does not answer.
+
+The block cannot contain `<`. The details are in `references/site-css-and-elementor.md`.
+
+## Elementor pages and templates
+
+A page built with Elementor keeps its layout in Elementor's own data: a write to `pages/{id}` changes nothing a visitor sees on it. Load `references/site-css-and-elementor.md`, then:
+
+1. **Find the document** in `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents", {"search": "..."})`. Headers, footers and post templates are listed too.
+2. **Read the outline** with `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents/{id}")`, find the element by its summary, and read its settings with `{"elements": "{element id}"}`.
+3. **Show the change:** each element, each setting, its current and new value. Wait for a clear yes. A header, footer or post template shows on every page that uses it: say so.
+4. **Send it** with the outline's `version`: `wordpress_write(domain, connection_id, "POST", "seo-toolkit/elementor/documents/{id}", "seo-toolkit/elementor/documents/{id}", {"version": "...", "changes": [{"id": "...", "settings": {...}}]})`.
+5. **Keep the answer.** Its `previous` values are the undo. Read the page back with `?v=` and a new number.
+
+Elements cannot be added, moved or removed here.
+
 ## Delete and undo
 
 - A delete moves posts, pages, comments, reusable blocks and templates to the trash, and a widget to the inactive widgets. The person can restore them in the WordPress dashboard.
@@ -60,7 +83,8 @@ An upload is a write, so the steps above apply: show the person the file's addre
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
 - Changing the site address or the permalink structure: every published article would move. The person asks their provider.
-- Routes outside wp/v2, such as a shop or form plugin's own routes.
+- Routes outside wp/v2 other than the `seo-toolkit/` ones above, such as a shop or form plugin's own routes.
+- Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
 ## When a tool refuses
 
@@ -78,7 +102,7 @@ The tools answer in plain words. Pass the message on and add the next step:
 | This site has had its 30 calls for this minute | Wait the seconds it gives. Batch reads with `per_page` and `_fields` |
 | confirm_route must repeat route exactly | Nothing was sent. Repeat the route exactly |
 
-A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference.
+A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`; a `404` there usually means the site's plugin needs updating.
 
 ## Never
 
