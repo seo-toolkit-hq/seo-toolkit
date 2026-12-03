@@ -90,7 +90,7 @@ Routes: `media`, `media/{id}`, `media/{id}/edit`.
 | `source_url`, `media_type`, `mime_type`, `media_details` | Read only: the file address, type and sizes |
 | `post` | The post the file is attached to |
 
-Uploading a new file needs the file itself, which these tools cannot send: upload it in the WordPress dashboard's Media Library, then use its id here. `media/{id}/edit` crops, rotates or flips an image and saves a new copy.
+Upload a new file with `POST media` and a body that names it: `source_url` (a public http or https address that opens the file itself) or `file_base64` (the file inline, 5 MB at most), with an optional `filename` and the fields above (`title`, `alt_text`, `caption`, `description`, `post`). The file must be a JPEG, PNG, GIF, WebP, PDF, MP4 or WebM: the type is read from the file itself, so an SVG or a renamed file is refused. An image can be 10 MB, a PDF 20 MB, a video 64 MB; the site's own upload limit can be lower. The answer is the new media item: use its `id` as `featured_media`, or its `source_url` in content. A file cannot be replaced: upload a new one and point the post at it. `media/{id}/edit` crops, rotates or flips an image and saves a new copy.
 
 List filters: `media_type` (`image`, `video`, `text`, `application`, `audio`), `mime_type`, `parent`.
 

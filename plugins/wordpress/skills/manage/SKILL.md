@@ -1,6 +1,6 @@
 ---
 name: manage
-description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media details, menus, categories, comments, widgets, templates and settings, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page".
+description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
 ---
 
 # WordPress management
@@ -35,6 +35,18 @@ Follow these steps for every write, one change at a time.
 
 If no answer comes back from a write, the change may or may not have been made: read the item before trying again.
 
+## Upload a file
+
+An upload is a write, so the steps above apply: show the person the file's address, the name and the alt text, and wait for their yes.
+
+`wordpress_write(domain, connection_id, "POST", "media", "media", body)`, where the body names the file with `source_url` (a public address that opens the file itself, not a page showing it) and carries `alt_text`, and `title` or `caption` when wanted. The answer holds the new item's `id` and its address on the site: use the id as a post's or page's `featured_media`, or the address in the content.
+
+- Allowed: JPEG, PNG, GIF, WebP, PDF, MP4 and WebM. An image can be 10 MB, a PDF 20 MB, a video 64 MB.
+- Always give an image an `alt_text` that says what it shows.
+- Prefer `source_url`. `file_base64` sends the file inline and is for small files that have no public address (5 MB at most).
+- A large video can take longer than these tools wait. If no answer comes back, list the newest `media` before trying again, so the file is not uploaded twice.
+- An uploaded file cannot be deleted from here (media has no trash), so check the address before sending.
+
 ## Delete and undo
 
 - A delete moves posts, pages, comments, reusable blocks and templates to the trash, and a widget to the inactive widgets. The person can restore them in the WordPress dashboard.
@@ -48,7 +60,6 @@ If no answer comes back from a write, the change may or may not have been made: 
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
 - Changing the site address or the permalink structure: every published article would move. The person asks their provider.
-- Uploading a new file: upload it in the WordPress dashboard's Media Library, then use its id here.
 - Routes outside wp/v2, such as a shop or form plugin's own routes.
 
 ## When a tool refuses
@@ -62,6 +73,7 @@ The tools answer in plain words. Pass the message on and add the next step:
 | That WordPress route is not open to these tools | Offer the nearest open route, or the WordPress dashboard |
 | A plugin cannot be deleted | Offer to deactivate it instead. To remove it for good, the person uses the WordPress dashboard |
 | The site refused the stored connection | Nothing the person did. Their provider needs to look at the site's connection |
+| The upload is not valid, the file could not be downloaded, is too large, or is not an allowed type | Nothing was sent. Fix what the message names: a direct public address, a smaller file, or an allowed type |
 | The site did not answer | A firewall, a challenge page or a slow host. Try again in a few minutes |
 | This site has had its 30 calls for this minute | Wait the seconds it gives. Batch reads with `per_page` and `_fields` |
 | confirm_route must repeat route exactly | Nothing was sent. Repeat the route exactly |
