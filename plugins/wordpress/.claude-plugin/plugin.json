@@ -1,6 +1,8 @@
 {
   "name": "wordpress",
-  "version": "0.2.0",
-  "description": "Edit a WordPress site you manage: pages, posts, menus, media details, comments, widgets and settings, and where the site allows it, users, plugins and themes. Every change is shown to you first and sent only after your yes.",
-  "author": { "name": "SEO Toolkit" }
+  "version": "0.3.0",
+  "description": "Edit a WordPress site you manage: pages, posts, menus, media (with uploads), comments, widgets and settings, and where the site allows it, users, plugins and themes; and fix its Site health findings, each change listed in the report until the next audit confirms it. Every change is shown to you first and sent only after your yes.",
+  "author": {
+    "name": "SEO Toolkit"
+  }
 }

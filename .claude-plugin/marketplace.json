@@ -4,7 +4,7 @@
   "owner": { "name": "SEO Toolkit" },
   "metadata": {
     "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, site set-up checks, and the article and keyword research jobs waiting on your sites.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
     {
       "name": "wordpress",
       "source": "./plugins/wordpress",
-      "description": "Edit a WordPress site you manage: pages, posts, menus, media details, settings, and where allowed users, plugins and themes."
+      "description": "Edit a WordPress site you manage: pages, posts, menus, media (with uploads), settings, and where allowed users, plugins and themes; and fix its Site health findings."
     },
     {
       "name": "site-setup",
