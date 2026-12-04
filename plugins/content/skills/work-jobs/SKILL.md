@@ -1,18 +1,18 @@
 ---
 name: work-jobs
-description: Work the article and keyword research jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage from the job's material, send it, fix what the checks find, and stop where a stage waits for the person's review in the dashboard, or in Claude Code wait in the background and carry on once they act. One job per conversation. Use for "list my jobs", "list my jobs on {domain}", "work my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "what is waiting on {domain}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Writing an article's stages is the article skill; choosing topics and judging similar sites is the keywords skill.
+description: Work the article, keyword research and assistant audit jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage from the job's material, send it, fix what the checks find, and stop where a stage waits for the person's review in the dashboard, or in Claude Code wait in the background and carry on once they act. One job per conversation. Use for "list my jobs", "list my jobs on {domain}", "work my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "work assistant audit job {id}", "what is waiting on {domain}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Writing an article's stages is the article skill; choosing topics and judging similar sites is the keywords skill; an assistant audit's stages are the wordpress plugin's seo-audit skill.
 ---
 
 # Work jobs
 
-A job is an article or a keyword research run on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one: you never start a job, and no tool here can.
+A job is an article, a keyword research run or an assistant audit on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one; an assistant audit opens when the person presses Start audit on the Assistant audit tab of the dashboard's Audit Tools page. You never start a job, and no tool here can.
 
 ## Which sites
 
 - Jobs are worked on the sites the account can edit: its own, and for a reseller, those of the accounts directly under it. Only sites the provider has set up for jobs have any.
 - Work only the site the person names. Use its name exactly as `domains()` lists it; for a partial name, call `domains(search)`.
 - When the request names no site, such as "list my jobs" or "Work my jobs.", ask which site before you call any job tool. Offer to list the account's sites with `domains()`; that list does not say which sites have jobs. Do not go through the account's sites one by one looking for jobs: the person picks the site.
-- Words copied from the dashboard's Jobs page, such as "Work job {id} on {domain}.", "Work my jobs for {domain}." or "Work my jobs.", are the person's request: for that job, for the next job on that site, or, with no site named, for the next job on the site they name when you ask. One job per conversation still holds.
+- Words copied from the dashboard's Jobs page or its Assistant audit tab, such as "Work job {id} on {domain}.", "Work my jobs for {domain}." or "Work my jobs.", are the person's request: for that job, for the next job on that site, or, with no site named, for the next job on the site they name when you ask. One job per conversation still holds.
 
 ## The jobs you work
 
@@ -20,8 +20,13 @@ A job is an article or a keyword research run on one of the account's sites that
 |---|---|---|
 | Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`), then Repair (`repair`) when the fact check rejects a reworded paragraph | article |
 | Keyword research | Similar sites (`peers`), Topics to write about (`keywords`) | keywords |
+| Assistant audit | Checks (`checks`), Plan (`plan`), Fixes (`fixes`) | seo-audit, in the wordpress plugin |
 
-After the draft, the system makes the images and rewords the text; the job comes back to you at Repair only when the fact check rejected a paragraph. Then the system gives the text its final check and publishes it. Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
+After the draft, the system makes the images and rewords the text; the job comes back to you at Repair only when the fact check rejected a paragraph. Then the system gives the text its final check and publishes it.
+
+An assistant audit changes the live site at its Fixes stage, so it needs the wordpress plugin's `seo-audit` skill; without that plugin, tell the person to install it, and release the job if you claimed it. Its Plan always waits for the person's choice, made in this chat or in the dashboard.
+
+Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
 
 ## The list
 
@@ -48,10 +53,11 @@ Show one short table: the job, its type, its open stage, its status and when it 
 |---|---|---|
 | `fixing` | The checks found problems | Fix every finding (each names its check, its field and the fix), then send the whole output again. A stage gets 3 attempts |
 | `auto_approved` | Approved automatically | When `next_packet` is set, go back to step 2 with it. When it is empty, the system runs the next stage: watch the job (see "Waiting for the person"), or where you can't, the job is done for you |
+| `approved` | The person chose an assistant audit plan's changes in this chat | When `next_packet` is set, go back to step 2 with it. When it is empty, they chose none and the job is done |
 | `in_review` | Ready for the person's review | Your claim is released. Tell the person the stage waits for them on the dashboard's Jobs page, then watch the job. Where you can't, stop there |
 | `needs_person` | The third attempt still had findings | Report the open findings; the person decides what happens next. Then watch the job, or where you can't, stop |
 
-On a job you work, the Topic and the Final check usually wait for the person's review, unless the provider set the site to approve them automatically. Once the person approves a stage, the job waits again at its next stage: the watcher wakes you to claim it, or without one, claim it again here or in a new conversation to go on.
+On a job you work, the Topic and the Final check usually wait for the person's review, unless the provider set the site to approve them automatically. An assistant audit's Plan always waits for the person. Once the person approves a stage, the job waits again at its next stage: the watcher wakes you to claim it, or without one, claim it again here or in a new conversation to go on.
 
 5. **Stuck.** When you cannot finish a stage (the site's facts are too thin, no usable source exists, the packet contradicts itself), call `job_release(job_id)` and tell the person why. Releasing gives the job back as it was; approved stages stay approved.
 
@@ -90,7 +96,7 @@ Run one watcher per job, in this conversation only. Before you start one, or cla
 | The line has | Do |
 |---|---|
 | `"turn":"agent"` | The job is back with you: the person approved a stage and the next one is yours, or left a note (`note_waiting` is true). Call `job_claim(job_id)` and go on from step 2, notes first. If the claim says someone else holds the job, start a new watcher and tell the person. If it is refused for any other reason (the job is not waiting, the site's profile must be confirmed first), tell the person and stop. Never take another job from a wake |
-| `"turn":"ended"` | Tell the person how it ended in the dashboard's words (Published, Skipped, Could not publish, from `job_status`), with the article's address from `published_url` once it is published. Stop |
+| `"turn":"ended"` | Tell the person how it ended in the dashboard's words (Published, Skipped, Could not publish, from `job_status`), with the article's address from `published_url` once it is published. An assistant audit reads Published once it is finished, or after a plan approved with no change chosen. Stop |
 | `http=401` | The watch has run its 24 hours. Call `job_get(job_id)` once and start a new watcher. If that one also ends with `http=401` straight away, tell the person and stop |
 | `http=404` | The job is gone. Tell the person and stop |
 | Any other `http=4xx` | The watch was refused, for example by a firewall. Tell the person, and stop as you would without a watcher: they come back with "Pick up job {id} on {domain}." once they have acted |
@@ -100,7 +106,7 @@ Run one watcher per job, in this conversation only. Before you start one, or cla
 
 ## Skip a job
 
-`job_skip(job_id, reason, confirm_job_id)` cancels the job for good: its article or topics are never written, and it cannot be undone.
+`job_skip(job_id, reason, confirm_job_id)` cancels the job for good: its article or topics are never written, or its audit never finishes, and it cannot be undone.
 
 - Skip only a waiting job this account holds, and only after the person says yes to skipping that job. A yes to an earlier skip does not cover this one.
 - `confirm_job_id` repeats `job_id` exactly; `reason` says why in one sentence.

@@ -19,6 +19,8 @@ Clear only when one of these is true:
 
 A clear with no changed page behind it does nothing useful and leaves every visitor a slower first load.
 
+**Inside an assistant audit job.** In a claimed assistant audit job at its Fixes stage, the approved plan is your yes for a chosen item, and a clear its changes need is part of making them: a whole-site clear after its last settings change, or a page that still shows its old version. Tell the person, then send it with `job_id` (the job's id) and no `job_item_id`: a cache clear is the one change a job's write may make without an item. The `seo-audit` skill says the rest.
+
 ## Steps
 
 1. **Check the page first.** Open its address as it is, and again with `?v=` and a new number (fetch it, or ask the person to open both). New with `?v=` but old without: a cache holds the old page. Old in both: the change itself did not take, so go back to `manage` and read the item.

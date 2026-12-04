@@ -35,6 +35,8 @@ Follow these steps for every write, one change at a time.
 
 If no answer comes back from a write, the change may or may not have been made: read the item before trying again.
 
+**Inside an assistant audit job.** In a claimed assistant audit job at its Fixes stage, the approved plan is your yes for a chosen item: steps 2 and 3 become telling the person what you change, with its approved value, and no new yes. Add `job_id` (the job's id) and `job_item_id` (the item's id) to the write, and no `fix_` values: `wordpress_write(domain, connection_id, "POST", "settings", "settings", {"blog_public": 1}, job_id="{job id}", job_item_id="b1")`. Anything the plan did not choose still needs the person's own yes, and goes without the job. The `seo-audit` skill says the rest.
+
 ## Upload a file
 
 An upload is a write, so the steps above apply: show the person the file's address, the name and the alt text, and wait for their yes.
@@ -114,11 +116,13 @@ The tools answer in plain words. Pass the message on and add the next step:
 | This site has had its 30 calls for this minute | Wait the seconds it gives. Batch reads with `per_page` and `_fields` |
 | confirm_route must repeat route exactly | Nothing was sent. Repeat the route exactly |
 | The site's SEO plugin is too old for that | Update SEO Toolkit for WordPress under Plugins in the WordPress dashboard, or ask the provider |
+| This change names an assistant audit job that you do not hold at its Fixes stage | Nothing was sent. Claim the job again; the `seo-audit` skill says what follows |
+| The approved plan did not choose that item | Nothing was sent. Make only the items the plan chose, each with its own id |
 
 A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, or `references/faq-address.md` for the FAQ address.
 
 ## Never
 
-- Send a write the person has not approved in this conversation, or more than the change they approved.
+- Send a write the person has not approved in this conversation, or more than the change they approved. Inside a claimed assistant audit job, the approved plan is that approval, for the items it chose and their values only.
 - Guess an id: read it from the site first.
 - Change an administrator account, or install or deactivate a plugin, without saying what it means for the site.

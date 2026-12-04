@@ -95,11 +95,11 @@ one of:
 
 ## Fixes
 
-Each fix is a separate change, shown to the person and sent only after their yes:
+Each fix is a separate change, shown to the person and sent only after their yes. Inside a claimed assistant audit job, the approved plan is that yes for a chosen item (the `seo-audit` skill):
 
 | Cause | Fix |
 |---|---|
-| "Discourage search engines" | when `wordpress_get(domain, connection_id, "settings")` lists `blog_public`, a change through `manage`: `wordpress_write(domain, connection_id, "POST", "settings", "settings", {"blog_public": 1})`, adding `fix_check_id="1.06"` and a `fix_summary` (no `fix_page_url`) when the audit lists 1.06; without it, the person unticks it in the WordPress dashboard, Settings, Reading. Then, when pages still show the old tag as a visitor gets them, clear the whole site's cache once with `clear-cache` |
+| "Discourage search engines" | when `wordpress_get(domain, connection_id, "settings")` lists `blog_public`, a change through `manage`: `wordpress_write(domain, connection_id, "POST", "settings", "settings", {"blog_public": 1})`, adding `fix_check_id="1.06"` and a `fix_summary` (no `fix_page_url`) when the Site health audit lists 1.06, or inside an assistant audit job `job_id` and `job_item_id` instead, with no `fix_` values; without it, the person unticks it in the WordPress dashboard, Settings, Reading. Then, when pages still show the old tag as a visitor gets them, clear the whole site's cache once with `clear-cache` |
 | SEO plugin, one page | the `seo-fields` skill: `robots_index` `index` or `default` |
 | SEO plugin, a post type or archive | the `seo-fields` skill's settings: `noindex.{type}` off |
 | A plugin or theme | name the plugin and the setting; deactivating a plugin goes through `manage` |

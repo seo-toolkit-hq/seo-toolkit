@@ -7,6 +7,8 @@ description: Read and change the SEO plugin fields and settings of a WordPress s
 
 Load the `manage` skill first. It finds the site's connection, and its write steps apply here: show the change, wait for a clear yes, send once, check.
 
+**Inside an assistant audit job.** In a claimed assistant audit job at its Fixes stage, the approved plan is your yes for a chosen item: make its approved value without asking again, and tell the person what you change. Send each write with `job_id` (the job's id) and `job_item_id` (the item's id), and no `fix_` values. One item per write: a page's two fields are two writes, the second with the `version` the first answered, and a settings write carries one setting. Anything the plan did not choose still needs the person's own yes, and goes without the job. The `seo-audit` skill says the rest.
+
 The site's SEO Toolkit plugin answers `seo-toolkit/seo-fields` (one page) and `seo-toolkit/seo-settings` (the whole site) for the one SEO plugin the site runs. Every page field in one shape:
 
 | Field | Holds | Empty (`""`) means |
@@ -79,13 +81,13 @@ Send `previous` back as `fields` (or `settings`) with the latest `version`, afte
 | `page_count_mismatch` | A post type noindexed without its current page count, or with another number. The message gives the count: show it to the person and ask again |
 | `not_found` | No post has that id: look it up again |
 | `not_saved` | All in One SEO refused the save; pass its reason on |
-| The site's SEO Toolkit plugin is too old for that | Update SEO Toolkit for WordPress under Plugins in the WordPress dashboard, or ask the provider. Until then a site running Yoast SEO can take the page fields through the page's `meta` (`fix-site-health`, `references/check-fixes.md`); Rank Math and All in One SEO need the update |
+| The site's SEO Toolkit plugin is too old for that | Update SEO Toolkit for WordPress under Plugins in the WordPress dashboard, or ask the provider. Until then a site running Yoast SEO can take the page fields through the page's `meta` (`fix-site-health`, `references/check-fixes.md`); Rank Math and All in One SEO need the update. Never inside an assistant audit job: there the item is `skipped` ("the site's plugin needs updating") |
 
 Other answers are in `manage`.
 
 ## Never
 
-- Change anything without the person's yes to the exact values.
+- Change anything without the person's yes to the exact values, or, inside a claimed assistant audit job, beyond what its approved plan chose.
 - Retry a refused change, or send `stale_version` again with an old version.
 - Noindex a post type without naming how many pages leave search, or change a canonical to another domain.
 - Write a title, description or template the page's own text does not support.
