@@ -1,6 +1,6 @@
 ---
 name: manage
-description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, site-wide CSS on any theme, Elementor pages and templates, and the address the FAQ pages sit under, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "add this CSS to every page", "fix the spacing on the blog posts", "change the heading on the Elementor home page", "move the FAQs to /faq/", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
+description: Manage a WordPress site the signed-in account may edit - read and change posts, pages, media (with image, PDF and video uploads), menus, categories, comments, widgets, templates and settings, site-wide CSS on any theme, Elementor pages and templates, and the addresses the FAQ pages and the articles sit under, and where the site allows it, users, plugins and themes. Every change is shown to the person and sent only after their yes. Use for "edit the about page on {domain}", "add a link to the menu", "add this CSS to every page", "fix the spacing on the blog posts", "change the heading on the Elementor home page", "move the FAQs to /faq/", "move the articles under /blog/", "change the site title", "which plugins are active on {domain}", "restore the previous version of a post", "draft a new page", "upload this image to {domain}", "set the featured image".
 ---
 
 # WordPress management
@@ -84,6 +84,19 @@ The site's FAQ pages all sit under one address, such as `/faq/{question}/`. `seo
 
 A page the site already has exactly at the new base stays where it is, and the FAQ pages sit under it.
 
+## Blog address
+
+The articles published through SEO Toolkit can all sit under one address, such as `/blog/{article}/`. `seo-toolkit/blog-base` reads and moves it. It is off until someone sets it, and only those articles move: posts the site owner wrote stay where they are. A move changes the address of every one of those articles at once, and search history splits at the old addresses, so do it only when the person asks. Load `references/blog-address.md`, then:
+
+1. **Read it** with `wordpress_get(domain, connection_id, "seo-toolkit/blog-base")`. `slug` is the base now, `""` when off. Keep it: it is the undo. Tell the person `posts`, how many articles move, and `index`, the page at the base that lists them, or that there is none. Also take one article's address now from `articles(domain)`: the `address` of the first item whose `status` is published. After the move that list shows the new one.
+2. **Choose the base** with the person: `blog` unless they name another, or a word in the site's language. One lowercase word, with hyphens if needed.
+3. **Show the change:** the site, the base now and the new one, how many articles move, that article's address now and after the move (the base, then the same last part), and that the old addresses forward. Wait for a clear yes.
+4. **Send it:** `wordpress_write(domain, connection_id, "PUT", "seo-toolkit/blog-base", "seo-toolkit/blog-base", {"slug": "blog"})`, then read it again as in step 1.
+5. **Check** the article from step 1 at its old address, which should forward, and at its new one. Add `?v=` and a new number to each so a cache does not answer. On the new page, the canonical and `og:url` should be the new address.
+6. **Clear the cache.** The article addresses kept for the domain, and the links between the articles, are updated on their own: nothing to do there. Then clear the whole site's cache once with the `clear-cache` skill.
+
+When `index` is null, no page lists the articles at the base: say so, and offer the dashboard's Blog archive switch, or a page of the site's own published at that address.
+
 ## Delete and undo
 
 - A delete moves posts, pages, comments, reusable blocks and templates to the trash, and a widget to the inactive widgets. The person can restore them in the WordPress dashboard.
@@ -96,7 +109,7 @@ A page the site already has exactly at the new base stays where it is, and the F
 - Application passwords, for any user.
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
-- Changing the site address or the permalink structure: every published article would move, with nothing forwarding the old addresses. The person asks their provider. Only the FAQ address above can move.
+- Changing the site address or the permalink structure: every published post would move, with nothing forwarding the old addresses. The person asks their provider. The structure stays as it is; only the FAQ and blog address bases above can move, and they forward.
 - Routes outside wp/v2 other than the `seo-toolkit/` ones above, `seo-toolkit/cache` (the `clear-cache` skill), `seo-toolkit/seo-fields` and `seo-toolkit/seo-settings` (the `seo-fields` skill), `seo-toolkit/indexing-diagnostics` (the `indexing-blockers` skill), such as a shop or form plugin's own routes.
 - Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
@@ -119,7 +132,7 @@ The tools answer in plain words. Pass the message on and add the next step:
 | This change names an assistant audit job that you do not hold at its Fixes stage | Nothing was sent. Claim the job again; the `seo-audit` skill says what follows |
 | The approved plan did not choose that item | Nothing was sent. Make only the items the plan chose, each with its own id |
 
-A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, or `references/faq-address.md` for the FAQ address.
+A WordPress error comes back with WordPress's own status and message: explain it from the table in the content reference. For the `seo-toolkit/` routes, use the table in `references/site-css-and-elementor.md`, `references/faq-address.md` for the FAQ address, or `references/blog-address.md` for the blog address.
 
 ## Never
 
