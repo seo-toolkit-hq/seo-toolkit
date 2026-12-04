@@ -1,6 +1,6 @@
 ---
 name: fix-site-health
-description: Fix a site's Site health findings on its WordPress site - read the latest audit, sort each finding into what a WordPress change can fix and what needs a person, then fix one finding at a time after the person's yes, record each change with the finding it fixes, and offer a new audit to confirm. For reseller and admin accounts, on sites the account may manage. Use for "fix the site health of {domain}", "fix the audit findings on {domain}", "what can you fix from the report", "fix the titles the report flagged", "were my fixes confirmed".
+description: Fix a site's Site health findings on its WordPress site - read the latest audit, sort each finding into what a WordPress change can fix and what needs a person, then fix one finding at a time after the person's yes, record each change with the finding it fixes, and offer a new audit to confirm. A whole-site check runs in a fixed order - the audit, what keeps pages out of Google, one plan with those blockers first, the fixes, then the caches of changed pages only. Rewording a page is never part of it. For reseller and admin accounts, on sites the account may manage. Use for "fix the site health of {domain}", "audit and fix {domain}", "full SEO check", "fix the audit findings on {domain}", "what can you fix from the report", "fix the titles the report flagged", "were my fixes confirmed".
 ---
 
 # Fixing Site health findings
@@ -11,6 +11,46 @@ applies: read first, show the change, wait for a yes, send it, read it back. Loa
 and refusals, and `references/check-fixes.md` before you plan.
 
 The report tools answer for reseller and admin accounts only.
+
+## Audit and fix the whole site
+
+For "audit and fix {domain}" or a full SEO check, run these six steps in order. Indexing comes before every page fix:
+a title or description does nothing on a page Google cannot index. Each step uses the skill it names, and that skill
+keeps its own steps, above all showing the change and waiting for the person's yes.
+
+1. **The audit.** `site_health(domain)`. When no audit has run, or `evidence_from` is more than 7 days old, ask the
+   person to press Run audit on the Site health report (up to 5 times a day per site) and to tell you when the report
+   shows a new date; then read `site_health` again. If they would rather not, go on with the last audit and put its
+   date at the top of the plan. With no audit at all, stop. Then read the findings as "Read the report" says.
+2. **Indexing.** Use the `indexing-blockers` skill once, on the home page plus each page listed under findings 1.04,
+   1.06, 1.07, 1.08 and 1.13: at most 10 pages in all. With more, keep the home page and the pages of the most severe
+   findings, and say which pages were not checked. A confirmed or likely blocker goes to the top of the plan, and
+   every page it blocks is held: no change on it until the blocker is cleared. A person who asks to change a held page
+   anyway, after hearing why it waits, gets the change: say it does nothing in Google until the blocker is cleared,
+   and keep the blocker at the top of the report. A cause that covers the whole site
+   ("Discourage search engines", a maintenance page, robots.txt blocking everything, a firewall blocking every
+   visitor) holds every page. An unproven verdict holds nothing; it asks for the Search Console check.
+3. **The plan.** One table, in this order: indexing blockers, with the fix and who makes it; the findings this skill
+   can fix, most severe first, each held page marked "held"; SEO field and setting changes not tied to one finding (a
+   blocker's noindex, a title template that fixes many pages), through `seo-fields`; what needs a person. Advisory
+   findings go after the table, marked "only if you ask". A page that reads as machine-written may get a note that
+   the `humanize` skill exists; never start it from here. Ask which parts to fix: the default is the blockers first,
+   then the fixable findings, most severe first.
+4. **Fix.** Each part goes to its skill: a finding through "Fix one finding at a time" below; a blocker's noindex or
+   a setting through `seo-fields`; a blocker in another plugin only as `indexing-blockers` says; "Discourage search
+   engines" as `indexing-blockers`' Fixes table says (a settings change after a yes when the site offers it); a
+   blocker the person must clear as instructions, then wait for them. One yes never covers two parts. When a blocker's fix is done, run
+   the indexing check again on one blocked page: clear means its held pages may go ahead; still there means they stay
+   held. Clear in the diagnostics but still there for a visitor: check the page with `?v=` as `clear-cache` says; new
+   with `?v=` means a cache holds the old page, and a whole-site blocker then gets step 5's one whole-site clear now.
+5. **Cache.** Only for pages that changed. A `seo-fields` page change already cleared that page. Any other changed
+   page: check it as a visitor gets it, as `clear-cache` says, and clear only a page still showing the old version,
+   one page at a time. After a site-wide change (a settings change, or the person clearing a site-wide blocker), when
+   pages still show the old version, one whole-site clear, once, and no page clears after it unless a page changes
+   later.
+6. **Close.** As "Close" below, with each change's undo, what is still held, and any change the person made in the
+   dashboard (it has no fix record; the next audit shows it). When something changed, ask the person to press Run
+   audit again to confirm it.
 
 ## Read the report
 
@@ -70,8 +110,10 @@ For each finding the person picked:
    `{type}` is `pages` or `posts`, as the lookup found the item. `fix_summary` is one line, under 300 characters, that the site owner reads in the report: what changed, with the
    old and new value when short. Leave out `fix_page_url` only for a fix that is not about one page. The report lists
    the change until an audit confirms it.
-6. **Read it back.** Check the field holds the new value: a 200 is no proof (Rank Math saves nothing and still answers
-   200). If it did not take, say so and move the finding to "needs a person".
+   A title, description, canonical or noindex goes through `seo-toolkit/seo-fields/{id}` instead, with the same
+   finding (`references/check-fixes.md`, "SEO plugin fields").
+6. **Read it back.** Check the field holds the new value: a 200 is no proof. For SEO fields compare `effective`. If it
+   did not take, say so and move the finding to "needs a person".
 
 Then go to the next finding.
 
@@ -86,6 +128,9 @@ each change as `confirmed` or `still_failing`.
 
 ## Never
 
+- Start rewording a page as part of an audit.
+- Change a page held behind an indexing blocker that is not cleared, unless the person asks for it after hearing why
+  it waits.
 - Rewrite text for an advisory finding, or for a thin page, unless the person asks for it by name.
 - Delete anything, install or deactivate a plugin, or change a theme.
 - Change a page address (its slug) without a redirect from the old address in place first.

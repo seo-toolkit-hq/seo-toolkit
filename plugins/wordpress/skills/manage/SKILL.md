@@ -95,7 +95,7 @@ A page the site already has exactly at the new base stays where it is, and the F
 - Changing the WordPress user that publishes the site's articles, or deactivating the plugin that publishes them (SEO Toolkit for WordPress).
 - Deleting any plugin. Deactivate it instead.
 - Changing the site address or the permalink structure: every published article would move, with nothing forwarding the old addresses. The person asks their provider. Only the FAQ address above can move.
-- Routes outside wp/v2 other than the `seo-toolkit/` ones above and `seo-toolkit/cache` (the `clear-cache` skill), such as a shop or form plugin's own routes.
+- Routes outside wp/v2 other than the `seo-toolkit/` ones above, `seo-toolkit/cache` (the `clear-cache` skill), `seo-toolkit/seo-fields` and `seo-toolkit/seo-settings` (the `seo-fields` skill), `seo-toolkit/indexing-diagnostics` (the `indexing-blockers` skill), such as a shop or form plugin's own routes.
 - Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
 ## When a tool refuses
