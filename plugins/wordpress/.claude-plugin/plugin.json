@@ -1,6 +1,6 @@
 {
   "name": "wordpress",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Edit a WordPress site you manage: pages, posts, menus, media (with uploads), comments, widgets and settings, site-wide CSS on any theme, Elementor pages and templates, the address the FAQ pages sit under, page caches (one page or the whole site), a page's SEO title, description, canonical and noindex and the site's SEO settings (title templates, archive and post-type noindex, sitemap, separator, organization) whichever of Yoast SEO, Rank Math or All in One SEO it runs, and where the site allows it, users, plugins and themes; find what keeps the site or a page out of Google and whose code does it; reword a page so it reads as written by a person, each paragraph checked against your business profile; and fix its Site health findings, each change listed in the report until the next audit confirms it, or audit and fix the whole site in one run, with what keeps pages out of Google first. Every change is shown to you first and sent only after your yes.",
   "author": {
     "name": "SEO Toolkit"

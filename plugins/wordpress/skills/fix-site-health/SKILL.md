@@ -45,7 +45,8 @@ keeps its own steps, above all showing the change and waiting for the person's y
    with `?v=` means a cache holds the old page, and a whole-site blocker then gets step 5's one whole-site clear now.
 5. **Cache.** Only for pages that changed. A `seo-fields` page change already cleared that page. Any other changed
    page: check it as a visitor gets it, as `clear-cache` says, and clear only a page still showing the old version,
-   one page at a time. After a site-wide change (a settings change, or the person clearing a site-wide blocker), when
+   one page at a time. A settings change through `seo-fields` ends with that skill's one whole-site clear: that is this
+   step's clear, not a second one. After another site-wide change (the person clearing a site-wide blocker), when
    pages still show the old version, one whole-site clear, once, and no page clears after it unless a page changes
    later.
 6. **Close.** As "Close" below, with each change's undo, what is still held, and any change the person made in the

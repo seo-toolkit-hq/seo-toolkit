@@ -25,7 +25,7 @@ The site's SEO Toolkit plugin answers `seo-toolkit/seo-fields` (one page) and `s
 3. **Work out the change.** Only the fields that need it. A good title is about 50 to 60 characters and a description 140 to 160; both plain text, no markup. On an article published through SEO Toolkit, its plugin also sets a title from the article's keyword, and the SEO plugin's title usually wins: say which one `effective` shows.
 4. **Show it and wait for a yes:** a table of field, now (`effective`, and `stored` when it differs), new. For `noindex`, say plainly that the page leaves search results; never noindex a page the person did not name.
 5. **Send it once,** with the `version` you read: `wordpress_write(domain, connection_id, "POST", "seo-toolkit/seo-fields/{id}", "seo-toolkit/seo-fields/{id}", {"version": "{version}", "fields": {"title": "...", "description": "..."}})`. The answer holds `stored`, the new `version`, `previous` (the old value of each changed field) and `cache` (that page's cache was cleared). Keep `previous` and the new `version`: they are the undo.
-6. **Check it:** read the same route again and compare `effective` with what you sent. A field that still shows the old or the template's value was not taken: say so and stop. Then open the page as a visitor gets it, adding `?v=` and a new number; old without `?v=` but new with it means a cache the site did not reach: use the `clear-cache` skill.
+6. **Check it:** read the same route again and compare `effective` with what you sent. A field you emptied should now show the SEO plugin's template value, and `stored` should be empty. Any other field that still shows the old or the template's value was not taken: say so and stop. Then open the page as a visitor gets it, adding `?v=` and a new number; old without `?v=` but new with it means a cache the site did not reach: use the `clear-cache` skill.
 
 ## Site-wide settings
 
@@ -58,7 +58,7 @@ When a settings check looks wrong:
 
 ## Undo
 
-Send `previous` back as `fields` (or `settings`) with the latest `version`, after the person's yes. After several changes to one page, or to the settings, merge their `previous` so the earliest value of each wins, and send it once. A settings undo is followed by one whole-site cache clear, as in step 4.
+Send `previous` back as `fields` (or `settings`) with the latest `version`, after the person's yes. After several changes to one page, or to the settings, merge their `previous` so the earliest value of each wins, and send it once, at most 10 settings a change. An undo that sets `noindex.{type}` to `true` again carries `page_counts` like any noindex change: read the count, show it, and include it. A settings undo is followed by one whole-site cache clear, as in step 4.
 
 ## When the check looks wrong
 
