@@ -1,6 +1,6 @@
 ---
 name: fix-site-health
-description: Fix a site's Site health findings on its WordPress site - read the latest audit, sort each finding into what a WordPress change can fix and what needs a person, then fix one finding at a time after the person's yes, record each change with the finding it fixes, and offer a new audit to confirm. Rewording a page is never part of it. For reseller and admin accounts, on sites the account may manage. Use for "fix the site health of {domain}", "fix the site health findings on {domain}", "fix the audit findings on {domain}", "what can you fix from the report", "fix the titles the report flagged", "were my fixes confirmed". Checking what keeps pages out of Google and how the SEO plugin is set up, with fixes, is an assistant audit, the seo-audit skill.
+description: Fix a site's Site health findings on its WordPress site - read the latest audit, sort each finding into what a WordPress change can fix and what needs a person, then fix one finding at a time after the person's yes, record each change with the finding it fixes, and offer a new audit to confirm. Rewording a page is never part of it. For reseller and admin accounts, on sites the account may manage. Also works a site health fixes job, whose plan the person approves item by item. Use for "fix the site health of {domain}", "fix the audit findings on {domain}", "what can you fix from the report", "fix the titles the report flagged", "were my fixes confirmed", "work site health fix job {id}". Checking what keeps pages out of Google and how the SEO plugin is set up, with fixes, is an assistant audit, the seo-audit skill.
 ---
 
 # Fixing Site health findings
@@ -11,6 +11,10 @@ applies: read first, show the change, wait for a yes, send it, read it back. Loa
 and refusals, and `references/check-fixes.md` before you plan.
 
 The report tools answer for reseller and admin accounts only.
+
+Two ways to work it. In this chat, below, each finding gets its own yes. As a [site health fixes job](#a-site-health-fixes-job),
+the person approves one plan item by item, in this chat or in the dashboard, and the dashboard keeps the record. When
+the person brings a job id, or `jobs_list` shows a job of type `site health fixes`, work the job.
 
 ## Not a whole-site audit
 
@@ -92,6 +96,65 @@ A change reads `waiting` until the site is read again and audited. Tell the pers
 health report: it reads the site again and then audits it, up to 5 times a day per site. Afterwards `findings` shows
 each change as `confirmed` or `still_failing`.
 
+## A site health fixes job
+
+The person starts it from the dashboard: **Fix issues with your assistant** on the Site health report of the Audit
+Tools page, or **Fix this with your assistant** on one finding. You never start one, and no tool here can. The dialog
+then says "Open your assistant and say: Work job {id} on {domain}."
+
+The job has three stages. **Audit** is the system's: it takes the report of the last 24 hours, or reads the site again
+and audits it, and the job reads Processing meanwhile. **Plan** (`plan`) and **Fixes** (`fixes`) are yours. When the
+report has nothing the job is about, the job ends at Audit: say so.
+
+- `job_get(job_id)` shows where it stands. While the open stage is Audit, wait: watch the job as `work-jobs` says, or
+  ask the person to come back once it reads Waiting.
+- `job_claim(job_id)` at Plan returns the packet: `approved.audit` is the report the plan is written from (`findings`,
+  each with `check_id`, `title`, `severity`, `page_count`, its first 10 `pages` with what was seen, and `advice`);
+  `context.named` the checks the person picked; `context.system_articles` the report's pages published for the site
+  by its provider; at Fixes, `context.chosen`.
+
+### Plan
+
+Sort each finding with `references/check-fixes.md` as Plan above does, and read every page you change first
+(`{"context": "edit"}`). Then send the plan with `job_submit(job_id, "plan", output)`:
+
+- `items`, one per change: `id` (short, unique: `f1`), `check_id` (the finding), `page_url` (one of the finding's
+  pages; `null` only for a finding that lists none), `summary` (one line under 300 characters, as the report's fix
+  list shows it), `field` (what changes: the `seo-fields` field, `content`, `alt_text`), `current`, `proposed`. A
+  finding with more than 10 pages gets items for its first 10: the next audit lists the rest. For a link finding
+  (1.21, 8.03, 8.05) whose fix is a link on another page, `page_url` stays the finding's page and `field` names the
+  page that gets the link (`link on /services/`); the change goes to that page.
+- `needs_person`, what no change here fixes: `check_id`, `page_url`, `reason`, and `instruction`, the finding's
+  `advice` as steps.
+- Never a page in `system_articles`, a canonical off the site, `approval` or `warning`.
+
+Show the plan grouped by finding, most severe first, one row per change (the page or "The whole site", what changes,
+the value now and after), then **Needs a person**. Ask which changes to make, then approve as the `seo-audit` skill
+says: `chat_approval` with the ids they picked in this chat, or no `chat_approval` and "The plan is ready in Jobs, and
+on the Site health report in Audit Tools. Tick the changes you want and press Approve." A plan your assistant worked
+always waits for a person.
+
+### Fixes
+
+`context.chosen` lists the items to make and `approved.plan.items` their approved `proposed` values. The approved plan
+is the person's yes for each chosen item: tell the person what you are changing and go on. Make each through Fix one
+finding at a time's steps 1, 5 and 6, with `job_id` and `job_item_id` instead of the `fix_` values; the report lists
+each change under its finding by itself.
+
+```
+wordpress_write(domain, connection_id, "POST", "seo-toolkit/seo-fields/7", "seo-toolkit/seo-fields/7",
+                {"version": "{version}", "fields": {"title": "..."}}, job_id="{job id}", job_item_id="f1")
+```
+
+Send `fixes` with `outcomes`, one per chosen item: `item_id`, `outcome` (`done`, `failed`, `skipped`,
+`done_by_person`), `reason` for anything but `done`, and `read_back` (`matches` or `differs`). `done` needs a change
+the site accepted for this job and item. Then report each change with the value it replaced and the value after,
+what failed and why, and what needs a person. Each change reads Waiting on the report until the next audit: tell the
+person to press Run audit to confirm them.
+
+The job's refusals are the `seo-audit` skill's: a change for a job you do not hold at Fixes, or for an item the plan
+did not choose, sends nothing.
+
 ## Never
 
 - Rewrite text for an advisory finding, or for a thin page, unless the person asks for it by name.
@@ -102,5 +165,7 @@ each change as `confirmed` or `still_failing`.
   change it only after the yes.
 - Change an article published for the site by its provider (its `meta` holds a `cadeID`): the next update rewrites
   it. List it as needing a person.
-- Send a change without `fix_check_id` and `fix_summary` while fixing a finding, or with a check the finding does not
-  have.
+- Outside a job, send a change without `fix_check_id` and `fix_summary` while fixing a finding, or with a check the
+  finding does not have. Inside a job, send `job_id` and `job_item_id`, never `fix_` values.
+- In a job, change anything before the plan is approved, an item the plan did not choose, or a value other than its
+  approved `proposed`.

@@ -1,11 +1,11 @@
 ---
 name: work-jobs
-description: Work the article, keyword research and assistant audit jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage from the job's material, send it, fix what the checks find, and stop where a stage waits for the person's review in the dashboard, or in Claude Code wait in the background and carry on once they act. One job per conversation. Use for "list my jobs", "list my jobs on {domain}", "work my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "work assistant audit job {id}", "what is waiting on {domain}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Writing an article's stages is the article skill; choosing topics and judging similar sites is the keywords skill; an assistant audit's stages are the wordpress plugin's seo-audit skill.
+description: Work the article, keyword research, assistant audit and site health fix jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage from the job's material, send it, fix what the checks find, and stop where a stage waits for the person's review in the dashboard, or in Claude Code wait in the background and carry on once they act. One job per conversation. Use for "list my jobs", "list my jobs on {domain}", "work my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "work assistant audit job {id}", "what is waiting on {domain}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Writing an article's stages is the article skill; choosing topics and judging similar sites is the keywords skill; an assistant audit's stages are the wordpress plugin's seo-audit skill, and a site health fix job's its fix-site-health skill.
 ---
 
 # Work jobs
 
-A job is an article, a keyword research run or an assistant audit on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one; an assistant audit opens when the person presses Start audit on the Assistant audit tab of the dashboard's Audit Tools page. You never start a job, and no tool here can.
+A job is an article, a keyword research run or an assistant audit on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one; an assistant audit opens when the person presses Start audit on the Assistant audit tab of the dashboard's Audit Tools page, and a site health fix job when they press Fix issues with your assistant on its Site health report. You never start a job, and no tool here can.
 
 ## Which sites
 
@@ -21,10 +21,11 @@ A job is an article, a keyword research run or an assistant audit on one of the 
 | Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`), then Repair (`repair`) when the fact check rejects a reworded paragraph | article |
 | Keyword research | Similar sites (`peers`), Topics to write about (`keywords`) | keywords |
 | Assistant audit | Checks (`checks`), Plan (`plan`), Fixes (`fixes`) | seo-audit, in the wordpress plugin |
+| Site health fixes | Plan (`plan`) and Fixes (`fixes`), once the system's Audit has run | fix-site-health, in the wordpress plugin |
 
 After the draft, the system makes the images and rewords the text; the job comes back to you at Repair only when the fact check rejected a paragraph. Then the system gives the text its final check and publishes it.
 
-An assistant audit changes the live site at its Fixes stage, so it needs the wordpress plugin's `seo-audit` skill; without that plugin, tell the person to install it, and release the job if you claimed it. Its Plan always waits for the person's choice, made in this chat or in the dashboard.
+An assistant audit and a site health fix job change the live site at their Fixes stage, so they need the wordpress plugin's `seo-audit` and `fix-site-health` skills; without that plugin, tell the person to install it, and release the job if you claimed it. Their Plan always waits for the person's choice, made in this chat or in the dashboard.
 
 Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
 

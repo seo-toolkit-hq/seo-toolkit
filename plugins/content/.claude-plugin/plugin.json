@@ -1,6 +1,6 @@
 {
   "name": "content",
-  "version": "0.4.0",
-  "description": "Let Claude work the article, keyword research and assistant audit jobs waiting on your sites: choose the topic, plan, outline and write each stage from the job's material, fix what the checks find, and stop where a stage waits for your review in the dashboard. An assistant audit's stages need the wordpress plugin too. In Claude Code it can wait in the background instead and carry on once you approve or leave a note. Works for the sites your account can edit, one job per conversation.",
+  "version": "0.5.0",
+  "description": "Let Claude work the article, keyword research, assistant audit and site health fix jobs waiting on your sites: choose the topic, plan, outline and write each stage from the job's material, fix what the checks find, and stop where a stage waits for your review in the dashboard. An assistant audit's and a site health fix job's stages need the wordpress plugin too. In Claude Code it can wait in the background instead and carry on once you approve or leave a note. Works for the sites your account can edit, one job per conversation.",
   "author": { "name": "SEO Toolkit" }
 }
