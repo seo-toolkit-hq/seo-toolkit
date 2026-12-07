@@ -3,8 +3,8 @@
   "name": "seo-toolkit",
   "owner": { "name": "SEO Toolkit" },
   "metadata": {
-    "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, site set-up checks, and the article, keyword research, assistant audit and site health fix jobs waiting on your sites.",
-    "version": "0.2.3"
+    "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, site set-up checks, and the article, keyword research, assistant audit, Business Profile audit and site health fix jobs waiting on your sites.",
+    "version": "0.2.4"
   },
   "plugins": [
     {
@@ -25,7 +25,7 @@
     {
       "name": "content",
       "source": "./plugins/content",
-      "description": "Let Claude work the article, keyword research, assistant audit and site health fix jobs waiting on the sites you can edit: it claims one job, writes each stage from the job's material, fixes what the checks find, and stops where a stage waits for your review in the dashboard. One job per conversation."
+      "description": "Let Claude work the article, keyword research, assistant audit, Business Profile audit and site health fix jobs waiting on the sites you can edit: it claims one job, writes each stage from the job's material, fixes what the checks find, and stops where a stage waits for your review in the dashboard (a Business Profile audit's plan waits for your provider's team). One job per conversation."
     }
   ]
 }
