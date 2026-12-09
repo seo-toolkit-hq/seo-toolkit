@@ -4,7 +4,7 @@
   "owner": { "name": "SEO Toolkit" },
   "metadata": {
     "description": "SEO Toolkit for Claude: reports on your sites, WordPress editing, site set-up checks, and the article, keyword research, assistant audit, Business Profile audit and site health fix jobs waiting on your sites.",
-    "version": "0.2.4"
+    "version": "0.2.5"
   },
   "plugins": [
     {
@@ -20,7 +20,7 @@
     {
       "name": "site-setup",
       "source": "./plugins/site-setup",
-      "description": "Show your articles under your own site's address, and check that it works."
+      "description": "Set up a WordPress site's publishing (admin accounts), and show your articles under your own site's address, and check that it works."
     },
     {
       "name": "content",

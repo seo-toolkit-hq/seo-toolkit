@@ -14,9 +14,9 @@ Call `site_connection(domain)`.
 | It shows | Then |
 |---|---|
 | A connection with `platform` hosted | Go on. Its `site_url` is the address the articles will use |
-| `platform` wordpress | Nothing to set up: articles publish straight into the WordPress site |
+| `platform` wordpress | Nothing to set up here: articles publish straight into the WordPress site. The `site-setup:wordpress` skill checks or changes that connection |
 | `platform` php or other | This skill does not cover that site. The provider sets it up |
-| No connection | The set-up starts on the dashboard's publishing set-up page for this domain (choose another kind of website), or with the provider. These tools cannot create it |
+| No connection | A WordPress site: the `site-setup:wordpress` skill sets it up (admin accounts). Any other site: the set-up starts on the dashboard's publishing set-up page for this domain (choose another kind of website), or with the provider |
 
 ## 2. The two values every rule needs
 
