@@ -1,6 +1,6 @@
 ---
 name: wordpress
-description: Set up a domain's WordPress publishing from its address, a WordPress username and an application password, for admin accounts - save and check the connection, get the SEO plugin installed, fill in the business details when they are missing, add the homepage's Organization schema, add authors (a new WordPress user or an existing one) with their profile pages and Person schema, and finish with a health check and the readiness verdict. Also change a site's login, update an author everywhere they show, or remove a connection, author or profile. Every change is shown first and sent after the person types the domain again. Use for "connect {domain} to WordPress", "set up publishing for {domain}", "here is the application password for {domain}", "add an author to {domain}", "update the author bio on {domain}", "fix the organization schema on {domain}", "is {domain} ready to publish".
+description: Set up a domain's WordPress publishing from its address, a WordPress username and an application password sent by one-time link, for admin accounts - save and check the connection, get the SEO plugin installed, fill in the business details when they are missing, add the homepage's Organization schema, add authors (a new WordPress user or an existing one) with their profile pages and Person schema, and finish with a health check and the readiness verdict. Also change a site's login, update an author everywhere they show, or remove a connection, author or profile. Every change is shown first and sent after the person types the domain again. Use for "connect {domain} to WordPress", "set up publishing for {domain}", "here is the application password for {domain}", "add an author to {domain}", "update the author bio on {domain}", "fix the organization schema on {domain}", "is {domain} ready to publish".
 ---
 
 # Set up WordPress publishing
@@ -18,7 +18,12 @@ When a tool answers that site setup is not open from this connector yet, say so 
 - The person gives four things: the domain, the site's address, a WordPress username and an application password.
 - The username is the **login or email** of an **Administrator** (Users > Profile shows it), not a display name. The checks make draft pages and posts, upload a test image, write schema through the SEO plugin and add author users: an Administrator can do all of that.
 - An application password is made in WordPress under Users > Profile > Application Passwords. It is not the person's own password: if what they give looks like a normal password, ask for an application password instead.
-- Pass the password straight to `wordpress_connect`. **Never repeat it, show it, store it, or put it anywhere else.** The tool masks it in the dry run.
+- **The password never goes through the chat**, so don't ask for it there. The real `wordpress_connect` leaves the application password out and answers a `password_link` (one use, 15 minutes); the password reaches the site's connection through it:
+  - **With a shell and the password in a file (Claude Code):** never open, print or search the password column. To see the file's sites, run `python3 scripts/send_password.py {file}` from this skill's folder: it lists each row's `domain`, `site_url` and `username` by column name, never the password. From there, run `python3 scripts/send_password.py {password_link} {file} {domain}`: the file needs the columns `domain` and `app_pass`, one row for the domain. It prints the new connection or why it failed, never the password.
+  - **Without a shell, or without a file (Claude on the web, the desktop app's chat):** give the person the link: "open this within 15 minutes and paste the application password". When they say it is done, `setup_status` gives the connection id.
+  - The link only saves the password; it is not tried until the check, so a typo still answers connected, and step 3's `connection_check` is the proof. If the site refuses the login there, a new password goes through a new link (the same real call with the connection id).
+  - A save the link refuses keeps it open for another try until it expires; after that, the same real call gives a new one.
+- If the person pastes the password into the chat anyway, pass it to `wordpress_connect` in the real call: it is already in the conversation. **Never repeat it, show it, store it, or put it anywhere else.** The tool masks it in the dry run.
 
 ## Before a change
 
@@ -31,7 +36,7 @@ When a tool answers that site setup is not open from this connector yet, say so 
 | # | Step | How | Done when |
 |---|---|---|---|
 | 1 | Look | `setup_status(domain)` | The domain is found. A connection whose platform is not WordPress: stop, a domain publishes one way. A WordPress connection already there: say so, then go to step 3, or step 2 with its connection id when the person brought a new login or address |
-| 2 | Connect | `wordpress_connect` as a dry run, show it, the person types the domain, then send it | The answer is the new connection, not checked yet |
+| 2 | Connect | `wordpress_connect` as a dry run, show it, the person types the domain, then send it: it answers a `password_link`, and the password goes through it ("The login") | The script's answer, or `setup_status` once the person says it is done, shows the new connection, not checked yet |
 | 3 | Check | `connection_check(domain, connection_id)` | healthy is true and the seo_plugin check passed. Otherwise see "When the check fails" |
 | 4 | Business details | Read the organization from `setup_status`. Missing, or no name: ask for the details below. Name set but no phone, address or logo: ask whether to add them. `organization_save` as a dry run, the typed domain, then save | The organization has a name |
 | 5 | Homepage schema | `schema_inject(domain, confirm, "homepage", connection_id)` | It answers that the schema was found |
@@ -58,7 +63,7 @@ The login the connection uses cannot also be an author. Use a separate user.
 
 | Seen | Meaning | Next |
 |---|---|---|
-| The site refused the login | Wrong username or application password, a revoked password, or a security plugin blocking the WordPress REST API | Ask for the login (not the display name) and a new application password; `wordpress_connect` with the connection id. If it still fails, ask whether a security plugin (Wordfence, Sucuri, iThemes) blocks application passwords |
+| The site refused the login | Wrong username or application password, a revoked password, or a security plugin blocking the WordPress REST API | Ask for the login (not the display name) and a new application password, in the file or through a new link; `wordpress_connect` with the connection id, as in "The login". If it still fails, ask whether a security plugin (Wordfence, Sucuri, iThemes) blocks application passwords |
 | The site did not answer | Wrong address, the site is down, or a firewall | Check the address opens in a browser, then the host's firewall |
 | Pages, posts or media failed | The user is not an Editor or Administrator, or uploads are blocked | Ask for an Administrator's login |
 | The seo_plugin check failed | The SEO plugin is not installed or not active | The person downloads the plugin from the dashboard's publishing set-up page, uploads it under Plugins > Add New > Upload Plugin and activates it. When they say it is done, `plugin_status` until it shows installed, then `connection_check` |
@@ -66,7 +71,7 @@ The login the connection uses cannot also be an author. Use a separate user.
 
 ## Changing what is there
 
-- **A new login or address:** `wordpress_connect` with the connection id, then `connection_check`.
+- **A new login or address:** `wordpress_connect` with the connection id (the password through a new link, as in "The login"), then `connection_check`.
 - **The business details:** `organization_save`, then `schema_inject` for the homepage again.
 - **An author's details:** a profile page is not rewritten by itself, so do all four, each confirmed:
   1. `author_save` with the author's id;
@@ -86,7 +91,8 @@ The login the connection uses cannot also be an author. Use a separate user.
 
 ## Never
 
-- Repeat, show or store the application password, or ask for the person's own WordPress password.
+- Ask for the application password in the chat, or for the person's own WordPress password. Repeat, show or store an application password.
+- Open, print or search a file's password column, or send a `password_link` anywhere but to the person or `send_password.py`.
 - Add a second WordPress connection to a domain: change the one there.
 - Invent business or author details, or copy another site's.
 - Delete anything the person did not name.

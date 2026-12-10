@@ -1,7 +1,7 @@
 {
   "name": "site-setup",
-  "version": "0.2.0",
-  "description": "Set up a WordPress site's publishing from a login and an application password (connection, health check, SEO plugin, business details, homepage and author schema, authors with profile pages), for admin accounts; and show your articles under your own site's address, on a path such as /articles or on a subdomain: where to add the rule on your host (Vercel, Netlify, Cloudflare, AWS Amplify, Google Cloud, Railway, nginx, Apache or DNS), and a live check that explains each failure.",
+  "version": "0.3.0",
+  "description": "Set up a WordPress site's publishing from a login and an application password sent by one-time link, never through the chat (connection, health check, SEO plugin, business details, homepage and author schema, authors with profile pages), for admin accounts; and show your articles under your own site's address, on a path such as /articles or on a subdomain: where to add the rule on your host (Vercel, Netlify, Cloudflare, AWS Amplify, Google Cloud, Railway, nginx, Apache or DNS), and a live check that explains each failure.",
   "author": {
     "name": "SEO Toolkit"
   }
