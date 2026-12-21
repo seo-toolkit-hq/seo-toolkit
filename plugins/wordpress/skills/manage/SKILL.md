@@ -64,13 +64,16 @@ The block cannot contain `<`. The details are in `references/site-css-and-elemen
 
 A page built with Elementor keeps its layout in Elementor's own data: a write to `pages/{id}` changes nothing a visitor sees on it. Load `references/site-css-and-elementor.md`, then:
 
-1. **Find the document** in `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents", {"search": "..."})`. Headers, footers and post templates are listed too.
-2. **Read the outline** with `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents/{id}")`, find the element by its summary, and read its settings with `{"elements": "{element id}"}`.
-3. **Show the change:** each element, each setting, its current and new value. Wait for a clear yes. A header, footer or post template shows on every page that uses it: say so.
-4. **Send it** with the outline's `version`: `wordpress_write(domain, connection_id, "POST", "seo-toolkit/elementor/documents/{id}", "seo-toolkit/elementor/documents/{id}", {"version": "...", "changes": [{"id": "...", "settings": {...}}]})`.
-5. **Keep the answer.** Its `previous` values are the undo. Read the page back with `?v=` and a new number.
+1. **Find the document** in `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents", {"search": "..."})`. Headers, footers and post templates are listed too. Each item's `id` is the `{id}` of the steps below.
+2. **Read the page's builder** with `wordpress_get(domain, connection_id, "seo-toolkit/page-builder", {"post": "{id}"})`, with the `id` from step 1. When `page.switched_off` is true, the builder's code is no longer active and the site shows the page's own text: write nothing to the builder's data and tell the person the page's builder is switched off. A `page.builder` other than `elementor` is not changed through these routes.
+   This read is also the check for adding a section. When it answers that the site's SEO plugin is too old for that, the plugin cannot add a section yet: tell the person to update SEO Toolkit for WordPress under Plugins in the WordPress dashboard, or to ask the provider, and send no `add`. A write of `changes` alone still goes on to step 3: the Elementor routes refuse a page Elementor no longer runs.
+3. **Read the outline** with `wordpress_get(domain, connection_id, "seo-toolkit/elementor/documents/{id}")`, find the element by its summary, and read its settings with `{"elements": "{element id}"}`.
+4. **Show the change:** each element, each setting, its current and new value. Wait for a clear yes. A header, footer or post template shows on every page that uses it: say so.
+5. **Send it** with the outline's `version`: `wordpress_write(domain, connection_id, "POST", "seo-toolkit/elementor/documents/{id}", "seo-toolkit/elementor/documents/{id}", {"version": "...", "changes": [{"id": "...", "settings": {...}}]})`.
+   To add a section, send `add` in the place of `changes` or beside it: `"add": [{"after": "{element id}", "heading": "...", "level": 2, "html": "<p>...</p>"}]`. Before it, show the person the heading, the text and where it goes (the section follows the top-level element that holds the `after` element, named by its summary), and wait for a clear yes. Send `add` only when step 2's read did not say the plugin is too old. After the write, check the answer holds `added`: without it, the section was not added, because the plugin is too old for it (`references/site-css-and-elementor.md` says what to tell the person). Then read the page as visitors get it, with `?v=` and a new number, and check the section is there.
+6. **Keep the answer.** Its `previous` values are the undo. Read the page back with `?v=` and a new number.
 
-Elements cannot be added, moved or removed here.
+Sections can be added, up to 10 in one write. Elements cannot be moved or removed here: a section is taken out in the WordPress dashboard, where Elementor's History panel undoes the save.
 
 ## FAQ address
 
@@ -111,7 +114,7 @@ When `index` is null, no page lists the articles at the base: say so, and offer 
 - Deleting any plugin. Deactivate it instead.
 - Changing the site address or the permalink structure: every published post would move, with nothing forwarding the old addresses. The person asks their provider. The structure stays as it is; only the FAQ and blog address bases above can move, and they forward.
 - Routes outside wp/v2 other than the `seo-toolkit/` ones above, `seo-toolkit/cache` (the `clear-cache` skill), `seo-toolkit/seo-fields` and `seo-toolkit/seo-settings` (the `seo-fields` skill), `seo-toolkit/indexing-diagnostics` (the `indexing-blockers` skill), such as a shop or form plugin's own routes.
-- Adding, moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
+- Moving or removing Elementor elements, and Elementor's global colours, fonts and site settings.
 
 ## When a tool refuses
 

@@ -1,11 +1,11 @@
 ---
 name: work-jobs
-description: Work the article, keyword research, assistant audit, Business Profile audit and site health fix jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage from the job's material, send it, fix what the checks find, and stop where a stage waits for the person's review in the dashboard, or in Claude Code wait in the background and carry on once they act. One job per conversation. Use for "list my jobs", "list my jobs on {domain}", "work my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "work assistant audit job {id}", "work Business Profile audit job {id}", "what is waiting on {domain}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Writing an article's stages is the article skill; choosing topics and judging similar sites is the keywords skill; an assistant audit's stages are the wordpress plugin's seo-audit skill, a Business Profile audit's its fix-gmb-audit skill, and a site health fix job's its fix-site-health skill.
+description: Work the article, keyword research, Find keywords, topical map, funnel plan, funnel page, page changes, review of published pages, assistant audit, Business Profile audit and site health fix jobs waiting on a site the signed-in account can edit - list the site's jobs, claim one, write each stage, send it, fix what the checks find, and stop where a stage waits for the person's review, or in Claude Code wait in the background until they act. One job a conversation. Use for "list my jobs", "work my jobs for {domain}", "work job {id} on {domain}", "work assistant audit job {id}", "work Business Profile audit job {id}", "work Find keywords job {id}", "work topical map job {id}", "pick up job {id} after my note", "release job {id}", "skip job {id}". Each job type has its own skill - article, keywords, topical-map, funnel-plan, funnel-pages, map-review, and the wordpress plugin's seo-audit (assistant audit), fix-gmb-audit (Business Profile audit) and fix-site-health (site health fixes).
 ---
 
 # Work jobs
 
-A job is an article, a keyword research run, an assistant audit or a Business Profile audit on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one; an assistant audit opens when the person presses Start audit on the Assistant audit tab of the dashboard's Audit Tools page, a Business Profile audit when your provider's team starts one, and a site health fix job when they press Fix issues with your assistant on its Site health report. You never start a job, and no tool here can.
+A job is an article, a keyword research run, a Find keywords run, a topical map, a funnel plan, a funnel page, a page changes job, a review of published pages, an assistant audit or a Business Profile audit on one of the account's sites that waits for an assistant to write its stages. The service keeps the job, checks every stage you send, and holds the stages that need the person's review. Jobs open on the site's schedule or when the provider starts one; an assistant audit opens when the person presses Start audit on the Assistant audit tab of the dashboard's Audit Tools page, a topical map or a funnel plan when the person starts it in the dashboard or your provider's team does, a funnel page when the person presses Create page or Update page on that page in the dashboard, a page changes job when they press Update page, or Suggest changes again, on a page the site already has, a review of published pages on the site's schedule, or early when the person or your provider's team starts one, a Business Profile audit when your provider's team starts one, and a site health fix job when they press Fix issues with your assistant on its Site health report. You never start a job, and no tool here can.
 
 ## Which sites
 
@@ -18,15 +18,21 @@ A job is an article, a keyword research run, an assistant audit or a Business Pr
 
 | Job | Stages you write, as the dashboard names them (key) | Skill |
 |---|---|---|
-| Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`), then Repair (`repair`) when the fact check rejects a reworded paragraph | article |
+| Article | Topic (`keyword`), Plan (`brief`), Outline (`outline`), Search listing (`metadata`), Draft (`draft`), then Repair (`repair`) when the fact check rejects a reworded paragraph | article (its Topic stage chooses a page of the topical map when the packet lists `planned_pages`) |
 | Keyword research | Similar sites (`peers`), Topics to write about (`keywords`) | keywords |
+| Find keywords | Proposed keywords (`proposal`) | keywords |
+| Topical map | Gather (`gather`), Foundation (`foundation`), Clusters (`clusters`), Map (`map`) | topical-map |
+| Funnel plan | Survey (`survey`), Plan (`plan`) | funnel-plan |
+| Funnel page | Draft (`draft`); the system then runs Save | funnel-pages |
+| Page changes | Changes (`plan`), Fixes (`fixes`) | funnel-pages |
+| Review of published pages | Findings (`findings`), Changes (`changes`), then the system's Save (`save`) | map-review |
 | Assistant audit | Checks (`checks`), Plan (`plan`), Fixes (`fixes`) | seo-audit, in the wordpress plugin |
 | Business Profile audit | Checks (`checks`), Plan (`plan`), Fixes (`fixes`) | fix-gmb-audit, in the wordpress plugin |
 | Site health fixes | Plan (`plan`) and Fixes (`fixes`), once the system's Audit has run | fix-site-health, in the wordpress plugin |
 
 After the draft, the system makes the images and rewords the text; the job comes back to you at Repair only when the fact check rejected a paragraph. Then the system gives the text its final check and publishes it.
 
-An assistant audit, a Business Profile audit and a site health fix job change the live site at their Fixes stage, so they need the wordpress plugin's `seo-audit`, `fix-gmb-audit` and `fix-site-health` skills; without that plugin, tell the person to install it, and release the job if you claimed it. Their Plan always waits for the person's choice, made in this chat (a Business Profile audit's only there) or, for the others, in the dashboard.
+An assistant audit, a Business Profile audit and a site health fix job change the live site at their Fixes stage, so they need the wordpress plugin's `seo-audit`, `fix-gmb-audit` and `fix-site-health` skills; without that plugin, tell the person to install it, and release the job if you claimed it. Their Plan always waits for the person's choice, made in this chat (a Business Profile audit's only there) or, for the others, in the dashboard. A page changes job changes the live site at its Fixes stage too, through `wordpress_write`, and its Changes waits for the person's choice the same way.
 
 Other jobs on a site are worked by the provider's team: the tools refuse them with "Your provider's team works this job". Leave those.
 
@@ -55,11 +61,11 @@ Show one short table: the job, its type, its open stage, its status and when it 
 |---|---|---|
 | `fixing` | The checks found problems | Fix every finding (each names its check, its field and the fix), then send the whole output again. A stage gets 3 attempts |
 | `auto_approved` | Approved automatically | When `next_packet` is set, go back to step 2 with it. When it is empty, the system runs the next stage: watch the job (see "Waiting for the person"), or where you can't, the job is done for you |
-| `approved` | The person chose an audit plan's changes in this chat | When `next_packet` is set, go back to step 2 with it. When it is empty, they chose none and the job is done |
-| `in_review` | Ready for the person's review | Your claim is released. Tell the person the stage waits for them on the dashboard's Jobs page (a Business Profile audit's plan waits for your provider's team), then watch the job. Where you can't, stop there |
+| `approved` | The person chose an audit plan's changes, a page changes job's changes, or a review's changes, in this chat | When `next_packet` is set, go back to step 2 with it. When it is empty, they chose none and the job is done, or for a review the system saves the chosen edits: watch the job (see "Waiting for the person") |
+| `in_review` | Ready for the person's review | Your claim is released. Tell the person the stage waits for them on the dashboard's Jobs page (a Find keywords job's proposal in onboarding step 4, a topical map's Map on the Jobs page or in onboarding step 4, a funnel plan's Plan in onboarding step 5 or its drawer on the Jobs page, a funnel page's Draft on the Jobs page, a page changes job's Changes in the dashboard's Pages step or on the Jobs page, a review's Changes on the Jobs page, a Business Profile audit's plan for your provider's team), then watch the job. Where you can't, stop there |
 | `needs_person` | The third attempt still had findings | Report the open findings; the person decides what happens next. Then watch the job, or where you can't, stop |
 
-On a job you work, the Topic and the Final check usually wait for the person's review, unless the provider set the site to approve them automatically. An audit's or fix job's Plan always waits for the person. Once the person approves a stage, the job waits again at its next stage: the watcher wakes you to claim it, or without one, claim it again here or in a new conversation to go on.
+On a job you work, the Topic and the Final check usually wait for the person's review, unless the provider set the site to approve them automatically. An audit's or fix job's Plan always waits for the person. A topical map's Gather, Foundation and Clusters pass on their checks alone, each answering with the next stage at once under the same claim, and its Map always waits for the person. A funnel plan's Survey passes the same way, and its Plan always waits for the person. A review's Findings passes the same way, and its Changes always waits for the person's choice, made in this chat or on the Jobs page. A funnel page's Draft and a page changes job's Changes always wait for the person too, whatever the site's setting. Once the person approves a stage, the job waits again at its next stage: the watcher wakes you to claim it, or without one, claim it again here or in a new conversation to go on.
 
 5. **Stuck.** When you cannot finish a stage (the site's facts are too thin, no usable source exists, the packet contradicts itself), call `job_release(job_id)` and tell the person why. Releasing gives the job back as it was; approved stages stay approved.
 
@@ -71,7 +77,8 @@ When the job waits for the person or for the system, you can wait with it in the
 
 - `in_review`;
 - `needs_person`;
-- `auto_approved` with no `next_packet`, while the system makes the images, gives the final check and publishes.
+- `auto_approved` with no `next_packet`, while the system runs the next stage itself (an article's images, final check and publishing);
+- `approved` with no `next_packet` after a review's changes, while the system saves the chosen edits.
 
 Elsewhere, such as Claude on the web or the desktop app's chat, stop there and tell the person to come back with "Pick up job {id} on {domain}." once they have acted.
 
@@ -98,7 +105,7 @@ Run one watcher per job, in this conversation only. Before you start one, or cla
 | The line has | Do |
 |---|---|
 | `"turn":"agent"` | The job is back with you: the person approved a stage and the next one is yours, or left a note (`note_waiting` is true). Call `job_claim(job_id)` and go on from step 2, notes first. If the claim says someone else holds the job, start a new watcher and tell the person. If it is refused for any other reason (the job is not waiting, the site's profile must be confirmed first), tell the person and stop. Never take another job from a wake |
-| `"turn":"ended"` | Tell the person how it ended in the dashboard's words (Published, Skipped, Could not publish, from `job_status`), with the article's address from `published_url` once it is published. An assistant audit or a Business Profile audit reads Published once it is finished, or after a plan approved with no change chosen. Stop |
+| `"turn":"ended"` | Tell the person how it ended in the dashboard's words (Published, Skipped, Could not publish, from `job_status`), with the article's address from `published_url` once it is published. An assistant audit or a Business Profile audit reads Published once it is finished, or after a plan approved with no change chosen. A Find keywords job reads Published once the person confirms the keyword list or starts a new find, or at once when your proposal held no keyword. A topical map job reads Published once the person approves the map and it is written, a funnel plan job once the person approves the plan and it is saved, and a review once the chosen edits are saved, or at once when none was chosen. Stop |
 | `http=401` | The watch has run its 24 hours. Call `job_get(job_id)` once and start a new watcher. If that one also ends with `http=401` straight away, tell the person and stop |
 | `http=404` | The job is gone. Tell the person and stop |
 | Any other `http=4xx` | The watch was refused, for example by a firewall. Tell the person, and stop as you would without a watcher: they come back with "Pick up job {id} on {domain}." once they have acted |

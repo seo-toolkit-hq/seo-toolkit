@@ -58,10 +58,11 @@ Find the element by its summary, then read its settings with `{"elements": "a1b2
 
 - `version` is the one from the outline you read.
 - Up to 50 changes in one write. A setting sent as `null` goes back to the widget's default.
-- Elements cannot be added, moved or removed here: that is work for the Elementor editor in the WordPress dashboard.
+- `add` takes 1 to 10 sections, each `{"after": an element id, "heading": 1 to 200 characters, "level": 2 to 4 (2 when left out), "html": the text}`. A section goes after the top-level element that holds `after`. `changes` and `add` may come together and are saved once; one of them is needed, and an empty `changes` is refused. A section can be added to a page built with sections or containers.
+- Elements cannot be moved or removed here: that is work for the Elementor editor in the WordPress dashboard.
 - A `header`, `footer`, `single-post` or `archive` template shows on every page that uses it. Say so before changing one.
 
-The answer holds the new `version` and, under `changed`, each element's `previous` values (`null` where the setting was not set). Keep it: sending each `previous` back as that element's `settings`, with the new `version`, undoes the change. Each save also leaves a revision that Elementor's History panel in the WordPress dashboard can restore.
+The answer holds the new `version` and, under `changed`, each element's `previous` values (`null` where the setting was not set). Keep it: sending each `previous` back as that element's `settings`, with the new `version`, undoes the change. When `add` was sent, the answer also holds `added`: the `id` of each new section and the `after` it follows. Nothing here removes a section: Elementor's History panel in the WordPress dashboard restores an earlier save, and each save leaves a revision for it.
 
 ### When the plugin refuses
 
@@ -71,7 +72,11 @@ The answer holds the new `version` and, under `changed`, each element's `previou
 | `409` `elementor_inactive` | Elementor is not active on the site. Use `pages`, `posts` or the site-wide CSS |
 | `409` `not_built_with_elementor` | Change the post through `posts` or `pages` |
 | `409` `stale_version` | The document was saved since your read. Read the outline again and redo the change |
-| `422` `unknown_element` | Use an element id from the outline |
-| `422` `invalid_changes` | Send 1 to 50 changes, each `{"id": ..., "settings": {...}}` with named settings |
+| `422` `unknown_element` | Use an element id from the outline, for `after` too |
+| `422` `unsupported_layout` | The page's top-level elements are not sections or containers, so no section is added. Tell the person |
+| `422` `markup_removed` | WordPress removes the tags the message names from added text (a `script`, `style` or `iframe`, for one), or the words between a `<` and a `>`, so nothing was saved. Send the section again without those tags, or with "less than" and "more than" written out, after showing the person the new text |
+| `400` `rest_missing_callback_param`, naming `changes`, after an `add` | The site's SEO Toolkit plugin is too old to add a section, so nothing was saved. Tell the person to update it under Plugins in the WordPress dashboard, or to ask the provider. A write of `changes` alone still works |
+| `200` without `added`, after a write that sent `add` | The site's SEO Toolkit plugin is too old to add a section: the `changes` were saved, the section was not. Tell the person it was not added and that the plugin needs an update |
+| `422` `invalid_changes` | Send `changes` (1 to 50, each `{"id": ..., "settings": {...}}` with named settings), `add` (1 to 10), or both |
 | `403` `not_editable` | The site would not let the connection save this document. It needs a look in the WordPress dashboard |
 | `400` `invalid_css` | The CSS has a `<` or is over 65,536 bytes. The old block stays |
