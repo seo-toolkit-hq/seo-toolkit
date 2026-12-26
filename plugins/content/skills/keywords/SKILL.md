@@ -64,7 +64,7 @@ When you are unsure of a phrase, `keyword_check` runs the avoided-topic, near-du
 
 ## A Find keywords job
 
-A Find keywords job proposes keywords for a site's keyword list in the dashboard's onboarding, step 4. The person starts it there; you never start one. It waits for you on every site, including automatic ones. Nothing is gathered before you claim it: you research the site with your tools, then write the proposal. It has one stage, Proposed keywords (key `proposal`).
+A Find keywords job proposes keywords for a site's keyword list in the dashboard's onboarding, step 4. The person starts it there; you never start one. It waits for you on every site, including automatic ones. After the person confirms the list, the topical map comes next on most sites. A site moved from an older package may plan and publish its funnel pages first, and build the map after them: the dashboard's onboarding shows the order. Nothing is gathered before you claim it: you research the site with your tools, then write the proposal. It has one stage, Proposed keywords (key `proposal`).
 
 The packet's `context` holds:
 - `asked_for`: the most keywords the job looks for;
@@ -107,6 +107,17 @@ The checks refuse:
 - a keyword the business cannot write about.
 
 You do not approve this stage, and the person does not approve it in the chat. After your proposal passes the checks, the person keeps or removes each keyword in onboarding step 4; confirming the list, or starting a new find, closes the review. After the third attempt with findings, the system drops the keywords that still fail and sends the rest to the person. When the proposal holds no keyword, the job ends.
+
+## New keywords after the funnel plan
+
+A site with an approved funnel plan gets pages for new keywords in this order. You do none of the first three, and no tool here does.
+
+1. When the list is locked under the map, the person presses "Reopen list" in onboarding step 4.
+2. The person adds the keywords there.
+3. The person confirms the list.
+4. Your provider's team starts a funnel plan job that extends the plan; work it as the funnel-plan skill says.
+
+The plan's rows and pages stay as they are throughout.
 
 ## Never
 
